@@ -1,0 +1,41 @@
+# CDK output
+infra/cdk.out
+cdk.out
+
+# Dependencies (rebuilt in Docker)
+node_modules
+**/node_modules
+
+# Build outputs (rebuilt in Docker)
+**/dist
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Git
+.git
+.gitignore
+
+# Turbo
+.turbo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage
+
+# Reference files (not needed in prod)
+reference
+
+# Documentation
+*.md
+!README.md
+
+# Environment files (secrets handled via AWS)
+.env*
+!.env.example

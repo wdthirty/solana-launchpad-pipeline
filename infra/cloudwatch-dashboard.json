@@ -1,0 +1,391 @@
+{
+  "widgets": [
+    {
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "# Meteora Stream - Fault-Isolated Architecture (5 EC2 Instances)"
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 1,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## EC2 Instance CPU Utilization"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 2,
+      "width": 5,
+      "height": 6,
+      "properties": {
+        "title": "Stream Gateway (t3.small)",
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-EXAMPLE_STREAM_GW", {"label": "CPU %", "color": "#2ca02c"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "yAxis": {"left": {"min": 0, "max": 100}},
+        "annotations": {
+          "horizontal": [{"label": "High CPU", "value": 80, "color": "#d62728"}]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 5,
+      "y": 2,
+      "width": 5,
+      "height": 6,
+      "properties": {
+        "title": "Swap Processor (t3.large)",
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-EXAMPLE_SWAP_PROC", {"label": "CPU %", "color": "#1f77b4"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "yAxis": {"left": {"min": 0, "max": 100}},
+        "annotations": {
+          "horizontal": [{"label": "High CPU", "value": 80, "color": "#d62728"}]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 10,
+      "y": 2,
+      "width": 5,
+      "height": 6,
+      "properties": {
+        "title": "Token Processor (t3.micro)",
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-EXAMPLE_TOKEN_PROC", {"label": "CPU %", "color": "#ff7f0e"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "yAxis": {"left": {"min": 0, "max": 100}},
+        "annotations": {
+          "horizontal": [{"label": "High CPU", "value": 80, "color": "#d62728"}]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 15,
+      "y": 2,
+      "width": 5,
+      "height": 6,
+      "properties": {
+        "title": "Migration Processor (t3.micro)",
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-EXAMPLE_MIGRATION", {"label": "CPU %", "color": "#d62728"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "yAxis": {"left": {"min": 0, "max": 100}},
+        "annotations": {
+          "horizontal": [{"label": "High CPU", "value": 80, "color": "#d62728"}]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 20,
+      "y": 2,
+      "width": 4,
+      "height": 6,
+      "properties": {
+        "title": "Supply Sync (t3.micro)",
+        "metrics": [
+          ["AWS/EC2", "CPUUtilization", "InstanceId", "i-EXAMPLE_SUPPLY_SYNC", {"label": "CPU %", "color": "#9467bd"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Average",
+        "period": 60,
+        "yAxis": {"left": {"min": 0, "max": 100}},
+        "annotations": {
+          "horizontal": [{"label": "High CPU", "value": 80, "color": "#d62728"}]
+        }
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 8,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## EC2 Status Checks (Instance Health)"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 9,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Instance Status Check Failed",
+        "metrics": [
+          ["AWS/EC2", "StatusCheckFailed_Instance", "InstanceId", "i-EXAMPLE_STREAM_GW", {"label": "Stream Gateway"}],
+          ["...", "i-EXAMPLE_SWAP_PROC", {"label": "Swap Processor"}],
+          ["...", "i-EXAMPLE_TOKEN_PROC", {"label": "Token Processor"}],
+          ["...", "i-EXAMPLE_MIGRATION", {"label": "Migration Processor"}],
+          ["...", "i-EXAMPLE_SUPPLY_SYNC", {"label": "Supply Sync"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 60,
+        "yAxis": {"left": {"min": 0, "max": 1}}
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 9,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "System Status Check Failed",
+        "metrics": [
+          ["AWS/EC2", "StatusCheckFailed_System", "InstanceId", "i-EXAMPLE_STREAM_GW", {"label": "Stream Gateway"}],
+          ["...", "i-EXAMPLE_SWAP_PROC", {"label": "Swap Processor"}],
+          ["...", "i-EXAMPLE_TOKEN_PROC", {"label": "Token Processor"}],
+          ["...", "i-EXAMPLE_MIGRATION", {"label": "Migration Processor"}],
+          ["...", "i-EXAMPLE_SUPPLY_SYNC", {"label": "Supply Sync"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 60,
+        "yAxis": {"left": {"min": 0, "max": 1}}
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 15,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## Application Metrics"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 16,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Swaps Processed",
+        "metrics": [
+          ["MeteoraStream/Services", "SwapsProcessed", "Service", "swap-processor", "Source", "DBC", {"label": "DBC"}],
+          [".", ".", ".", ".", ".", "DAMM_V2", {"label": "DAMM v2"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 16,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Tokens Created",
+        "metrics": [
+          ["MeteoraStream/Services", "TokensCreated", "Service", "token-processor"]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 16,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Migrations Processed",
+        "metrics": [
+          ["MeteoraStream/Services", "MigrationsProcessed", "Service", "migration-processor"]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 22,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Service Errors",
+        "metrics": [
+          ["MeteoraStream/Services", "Errors", "Service", "swap-processor", {"label": "Swap Processor", "color": "#1f77b4"}],
+          [".", ".", ".", "token-processor", {"label": "Token Processor", "color": "#ff7f0e"}],
+          [".", ".", ".", "migration-processor", {"label": "Migration Processor", "color": "#d62728"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60,
+        "annotations": {
+          "horizontal": [{"label": "Error threshold", "value": 10, "color": "#d62728"}]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 22,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "EC2 Network In (bytes)",
+        "metrics": [
+          ["AWS/EC2", "NetworkIn", "InstanceId", "i-EXAMPLE_STREAM_GW", {"label": "Stream Gateway"}],
+          ["...", "i-EXAMPLE_SWAP_PROC", {"label": "Swap Processor"}],
+          ["...", "i-EXAMPLE_TOKEN_PROC", {"label": "Token Processor"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60
+      }
+    },
+    {
+      "type": "text",
+      "x": 0,
+      "y": 28,
+      "width": 24,
+      "height": 1,
+      "properties": {
+        "markdown": "## Kinesis Streams"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 29,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Kinesis Records - Swaps",
+        "metrics": [
+          ["AWS/Kinesis", "IncomingRecords", "StreamName", "meteora-swaps-dev", {"label": "Incoming", "color": "#2ca02c"}],
+          [".", "GetRecords.Records", ".", ".", {"label": "GetRecords", "color": "#1f77b4"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60
+      }
+    },
+    {
+      "type": "metric",
+      "x": 8,
+      "y": 29,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Kinesis Records - Tokens",
+        "metrics": [
+          ["AWS/Kinesis", "IncomingRecords", "StreamName", "meteora-tokens-dev", {"label": "Incoming", "color": "#2ca02c"}],
+          [".", "GetRecords.Records", ".", ".", {"label": "GetRecords", "color": "#1f77b4"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60
+      }
+    },
+    {
+      "type": "metric",
+      "x": 16,
+      "y": 29,
+      "width": 8,
+      "height": 6,
+      "properties": {
+        "title": "Kinesis Records - Migrations",
+        "metrics": [
+          ["AWS/Kinesis", "IncomingRecords", "StreamName", "meteora-migrations-dev", {"label": "Incoming", "color": "#2ca02c"}],
+          [".", "GetRecords.Records", ".", ".", {"label": "GetRecords", "color": "#1f77b4"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0,
+      "y": 35,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Kinesis Iterator Age (Lag) - All Streams",
+        "metrics": [
+          ["AWS/Kinesis", "GetRecords.IteratorAgeMilliseconds", "StreamName", "meteora-swaps-dev", {"label": "Swaps", "color": "#1f77b4"}],
+          [".", ".", ".", "meteora-tokens-dev", {"label": "Tokens", "color": "#ff7f0e"}],
+          [".", ".", ".", "meteora-migrations-dev", {"label": "Migrations", "color": "#2ca02c"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Maximum",
+        "period": 60,
+        "annotations": {
+          "horizontal": [{"label": "5 min lag warning", "value": 300000, "color": "#d62728"}]
+        }
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12,
+      "y": 35,
+      "width": 12,
+      "height": 6,
+      "properties": {
+        "title": "Kinesis Read Throttling",
+        "metrics": [
+          ["AWS/Kinesis", "ReadProvisionedThroughputExceeded", "StreamName", "meteora-swaps-dev", {"label": "Swaps"}],
+          [".", ".", ".", "meteora-tokens-dev", {"label": "Tokens"}],
+          [".", ".", ".", "meteora-migrations-dev", {"label": "Migrations"}]
+        ],
+        "view": "timeSeries",
+        "region": "us-east-1",
+        "stat": "Sum",
+        "period": 60
+      }
+    }
+  ]
+}
